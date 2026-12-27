@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva orden | Servicio Técnico BF</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/tecnico.css">
+    <script src="../js/tecnico.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="menu" aria-label="Menú principal">
+            <strong>Servicio Técnico BF</strong>
+            <p class="usuario">Carlos Vera · Técnico</p>
+            <a href="ordenes.html">Órdenes</a>
+            <a href="nueva-orden.html" aria-current="page">Nueva orden</a>
+            <a href="../landing/login.html">Cerrar sesión</a>
+        </nav>
+
+        <main class="contenido">
+            <h1>Nueva orden</h1>
+            <p>Los campos con * son obligatorios.</p>
+            <form id="orden">
+                <section class="tarjeta">
+                    <h2>1. Cliente</h2>
+                    <div class="dos">
+                        <label class="campo">Nombre * <input type="text" name="cliente" required></label>
+                        <label class="campo">Teléfono * <input type="tel" name="telefono" required pattern="[0-9]{10}" title="10 dígitos"></label>
+                    </div>
+                </section>
+
+                <section class="tarjeta">
+                    <h2>2. Equipo</h2>
+                    <div class="dos">
+                        <label class="campo">Tipo de equipo *
+                            <select name="tipo" id="tipo" required><option value="">Seleccione</option><option>Laptop</option><option>PC de escritorio</option><option>Impresora</option><option>Consola de videojuegos</option><option>Celular</option></select>
+                            <small>Los monitores se registran como PC de escritorio.</small>
+                        </label>
+                        <label class="campo">Marca * <input type="text" name="marca" required></label>
+                        <label class="campo">Modelo <input type="text" name="modelo"></label>
+                        <label class="campo">Accesorios entregados <input type="text" name="accesorios" placeholder="Ejemplo: cargador"></label>
+                    </div>
+                    <label class="campo">Falla reportada * <textarea name="falla" rows="3" required></textarea></label>
+                    <label class="campo">Observaciones <textarea name="observaciones" rows="2"></textarea></label>
+                </section>
+
+                <section class="tarjeta">
+                    <h2>3. Servicio</h2>
+                    <fieldset class="opciones">
+                        <legend>Tipo de servicio *</legend>
+                        <label><input type="radio" name="servicio" value="Mantenimiento" checked> Mantenimiento</label>
+                        <label><input type="radio" name="servicio" value="Reemplazo de pieza"> Reemplazo de pieza</label>
+                        <label><input type="radio" name="servicio" value="Reparación"> Reparación</label>
+                    </fieldset>
+                    <p id="aviso" class="aviso" role="status"></p>
+
+                    <fieldset class="variante" data-servicio="Mantenimiento">
+                        <fieldset class="opciones">
+                            <legend>Trabajo realizado</legend>
+                            <label><input type="checkbox" name="trabajos" value="Limpieza"> Limpieza</label>
+                            <label><input type="checkbox" name="trabajos" value="Cambio de pasta térmica"> Cambio de pasta térmica</label>
+                            <label><input type="checkbox" name="trabajos" value="Revisión de software"> Revisión de software</label>
+                        </fieldset>
+                        <label class="campo">Descripción * <textarea name="descripcion" rows="3" required></textarea></label>
+                        <label class="campo">Total del servicio ($) * <input type="number" name="precio" min="0" step="0.01" required></label>
+                    </fieldset>
+
+                    <fieldset class="variante" data-servicio="Reemplazo de pieza">
+                        <label class="campo">Repuesto usado * <input type="text" name="repuesto" required></label>
+                        <label class="campo">Descripción * <textarea name="descripcion" rows="3" required></textarea></label>
+                        <div class="dos">
+                            <label class="campo">Costo del repuesto ($) * <input type="number" name="costo" min="0" step="0.01" required></label>
+                            <label class="campo">Mano de obra ($) * <input type="number" name="mano" min="0" step="0.01" required></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="variante" data-servicio="Reparación">
+                        <label class="campo">Parte reparada * <input type="text" name="parte" placeholder="Ejemplo: pantalla" required></label>
+                        <label class="campo">Descripción del trabajo * <textarea name="descripcion" rows="3" required></textarea></label>
+                        <label class="campo">Total del servicio ($) * <input type="number" name="precio" min="0" step="0.01" required></label>
+                    </fieldset>
+
+                    <p class="total">Total: <output id="total">$0.00</output></p>
+                </section>
+
+                <button class="btn">Guardar orden</button>
+                <a class="btn btn-sec" href="ordenes.html">Cancelar</a>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>

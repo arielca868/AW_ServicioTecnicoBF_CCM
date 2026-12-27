@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de orden | Servicio Técnico BF</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/tecnico.css">
+    <script src="../js/tecnico.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="menu" aria-label="Menú principal">
+            <strong>Servicio Técnico BF</strong>
+            <p class="usuario">Carlos Vera · Técnico</p>
+            <a href="ordenes.html" aria-current="page">Órdenes</a>
+            <a href="nueva-orden.html">Nueva orden</a>
+            <a href="../landing/login.html">Cerrar sesión</a>
+        </nav>
+
+        <main class="contenido">
+            <p><a href="ordenes.html">Volver a las órdenes</a></p>
+            <h1 id="titulo">Detalle de orden</h1>
+            <p id="mensaje" class="aviso" role="status"></p>
+
+            <ol class="linea" id="linea" aria-label="Estado de la orden"></ol>
+
+            <div class="dos">
+                <section class="tarjeta">
+                    <h2>Cliente y equipo</h2>
+                    <dl id="datos"></dl>
+                </section>
+                <section class="tarjeta">
+                    <h2>Trabajo realizado</h2>
+                    <dl id="trabajo"></dl>
+                    <p class="total" id="total"></p>
+                </section>
+            </div>
+
+            <div class="dos">
+                <form class="tarjeta" id="cambiar">
+                    <h2>Cambiar estado</h2>
+                    <label class="campo">Estado actual <select id="estado"><option>Recibido</option><option>En diagnóstico</option><option>En reparación</option><option>Listo para entrega</option><option>Entregado</option></select></label>
+                    <button class="btn">Guardar estado</button>
+                </form>
+                <form class="tarjeta" id="notas">
+                    <h2>Notas internas</h2>
+                    <ul id="lista-notas"></ul>
+                    <label class="campo">Nueva nota <textarea id="nota" rows="2" required></textarea></label>
+                    <button class="btn">Agregar nota</button>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

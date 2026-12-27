@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reportes | Servicio Técnico BF</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/tecnico.css">
+    <script src="../js/tecnico.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="menu" aria-label="Menú principal">
+            <strong>Servicio Técnico BF</strong>
+            <p class="usuario">María López · Administrador</p>
+            <a href="../admin/panel.html">Panel</a>
+            <a href="../admin/usuarios.html">Usuarios</a>
+            <a href="../admin/catalogo.html">Catálogo</a>
+            <a href="reportes.html" aria-current="page">Reportes</a>
+            <a href="../landing/login.html">Cerrar sesión</a>
+        </nav>
+
+        <main class="contenido">
+            <h1>Reportes</h1>
+            <form class="filtros" id="filtros">
+                <label class="campo">Desde <input type="date" id="desde"></label>
+                <label class="campo">Hasta <input type="date" id="hasta"></label>
+                <label class="campo">Técnico <select id="ftecnico"><option value="">Todos</option></select></label>
+                <label class="campo">Tipo de servicio
+                    <select id="fservicio">
+                        <option value="">Todos</option>
+                        <option>Mantenimiento</option>
+                        <option>Reemplazo de pieza</option>
+                        <option>Reparación</option>
+                    </select>
+                </label>
+                <button type="reset" class="btn btn-sec">Limpiar filtros</button>
+            </form>
+
+            <div class="cifras">
+                <div class="tarjeta"><b id="cantidad">0</b> Órdenes</div>
+                <div class="tarjeta"><b id="ingresos">$0.00</b> Ingresos (órdenes entregadas)</div>
+                <div class="tarjeta"><b id="pendiente">$0.00</b> Por cobrar (órdenes sin entregar)</div>
+            </div>
+
+            <div class="tabla">
+                <table>
+                    <thead>
+                        <tr><th>Orden</th><th>Fecha</th><th>Cliente</th><th>Técnico</th><th>Servicio</th><th>Estado</th><th>Total</th></tr>
+                    </thead>
+                    <tbody id="reporte"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

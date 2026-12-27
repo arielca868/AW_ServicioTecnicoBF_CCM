@@ -1,0 +1,122 @@
+/* Módulo Servicio técnico. Las variables, el menú, los botones y las
+   tarjetas vienen de base.css */
+
+.usuario { color: var(--blanco); font-size: .9rem; padding: 0 .6rem .75rem; }
+.menu a[aria-current] { background: var(--azul); font-weight: 700; }
+
+h2 { font-size: 1.25rem; margin-bottom: .75rem; }
+section, .dos > form { margin-bottom: 1rem; }
+
+/* Área táctil y foco visible */
+.btn, select, input:not([type=radio]):not([type=checkbox]) { min-height: 44px; }
+.menu a { min-height: 44px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.menu :focus-visible { outline-color: var(--blanco); }
+
+/* Columnas y filtros */
+.dos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    column-gap: 1rem;
+    align-items: start;
+}
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem;
+    margin: 1rem 0 0;
+}
+.filtros .btn { margin-bottom: 1rem; }
+
+/* Tablas */
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--blanco); }
+th, td { padding: .7rem; border: 1px solid var(--borde); text-align: left; }
+th { background: var(--azul-oscuro); color: var(--blanco); }
+tbody tr:nth-child(even) { background: var(--celeste); }
+
+/* Estado: siempre con texto, no solo color */
+.estado {
+    display: inline-block;
+    padding: .1rem .6rem;
+    border: 1px solid var(--azul);
+    border-radius: 999px;
+    background: var(--blanco);
+    color: var(--azul-oscuro);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Formulario de nueva orden */
+#orden { max-width: 760px; }
+fieldset { border: 0; min-width: 0; }
+.opciones { display: flex; flex-wrap: wrap; column-gap: 1.5rem; margin-bottom: 1rem; }
+.opciones label { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.total {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--blanco);
+    background: var(--azul-oscuro);
+    border-radius: 6px;
+    padding: .6rem 1rem;
+}
+.aviso:not(:empty) {
+    background: var(--celeste);
+    border-left: 4px solid var(--azul);
+    padding: .6rem 1rem;
+    margin-bottom: 1rem;
+}
+[hidden] { display: none !important; }
+
+/* Línea de tiempo de estados */
+.linea { display: flex; list-style: none; margin-bottom: 1.5rem; counter-reset: paso; }
+.linea li {
+    flex: 1;
+    text-align: center;
+    padding: 0 .25rem;
+    border-top: 4px solid var(--borde);
+    counter-increment: paso;
+}
+.linea li::before {
+    content: counter(paso);
+    display: block;
+    width: 2rem;
+    height: 2rem;
+    line-height: 1.75rem;
+    margin: -1.1rem auto .4rem;
+    border: 2px solid var(--azul);
+    border-radius: 50%;
+    background: var(--blanco);
+}
+.linea li.hecho { border-top-color: var(--azul); }
+.linea li.hecho::before { content: "✓"; background: var(--azul); color: var(--blanco); }
+.linea li[aria-current] { font-weight: 700; border-top-color: var(--azul); }
+.linea li[aria-current]::before { background: var(--azul-oscuro); color: var(--blanco); }
+
+dt { font-weight: 700; color: var(--azul-oscuro); }
+dd { margin-bottom: .6rem; }
+#lista-notas { padding-left: 1.2rem; margin-bottom: .75rem; }
+
+/* Reportes */
+.cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.cifras b { display: block; font-size: 2rem; color: var(--azul); }
+
+/* Celular: la línea de tiempo pasa a vertical */
+@media (max-width: 700px) {
+    .linea { display: block; }
+    .linea li, .linea li.hecho, .linea li[aria-current] {
+        display: flex;
+        align-items: center;
+        gap: .75rem;
+        text-align: left;
+        border-top: 0;
+        padding: .3rem 0;
+    }
+    .linea li::before { margin: 0; flex: none; text-align: center; }
+}

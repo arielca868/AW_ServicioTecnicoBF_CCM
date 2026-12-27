@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Órdenes de servicio | Servicio Técnico BF</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/tecnico.css">
+    <script src="../js/tecnico.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="menu" aria-label="Menú principal">
+            <strong>Servicio Técnico BF</strong>
+            <p class="usuario">Carlos Vera · Técnico</p>
+            <a href="ordenes.html" aria-current="page">Órdenes</a>
+            <a href="nueva-orden.html">Nueva orden</a>
+            <a href="../landing/login.html">Cerrar sesión</a>
+        </nav>
+
+        <main class="contenido">
+            <h1>Órdenes de servicio</h1>
+            <p><a class="btn" href="nueva-orden.html">Nueva orden</a></p>
+            <div class="filtros">
+                <label class="campo">Buscar por número o cliente <input type="search" id="buscar"></label>
+                <label class="campo">Estado <select id="festado"><option value="">Todos</option><option>Recibido</option><option>En diagnóstico</option><option>En reparación</option><option>Listo para entrega</option><option>Entregado</option></select></label>
+                <label class="campo">Tipo de equipo <select id="fequipo"><option value="">Todos</option><option>Laptop</option><option>PC de escritorio</option><option>Impresora</option><option>Consola de videojuegos</option><option>Celular</option></select></label>
+            </div>
+            <div class="tabla">
+                <table>
+                    <thead>
+                        <tr><th>Orden</th><th>Cliente</th><th>Equipo</th><th>Servicio</th><th>Estado</th><th>Fecha</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody id="lista"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>
