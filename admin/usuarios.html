@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="../js/usuarios.js" defer></script>
+</head>
+
+<body>
+    <div class="app">
+        <nav class="menu">
+            <strong>Servicio Técnico BF</strong>
+            <a href="panel.html">Panel</a>
+            <a href="usuarios.html">Usuarios</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="../landing/login.html">Cerrar sesión</a>
+        </nav>
+
+        <main class="contenido">
+            <h1>Usuarios</h1>
+            <a class="btn" href="#formulario">Nuevo usuario</a>
+            <input id="buscar" placeholder="Buscar usuario">
+            <table>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Usuario</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+                <tr>
+                    <td>María López</td>
+                    <td>mlopez</td>
+                    <td>Administrador</td>
+                    <td>Activo</td>
+                    <td><a href="#formulario">Editar</a></td>
+                </tr>
+                <tr>
+                    <td>Carlos Vera</td>
+                    <td>cvera</td>
+                    <td>Técnico</td>
+                    <td>Activo</td>
+                    <td><a href="#formulario">Editar</a></td>
+                </tr>
+            </table>
+            <form class="tarjeta formulario" id="formulario">
+                <h2>Datos del usuario</h2>
+
+                <label class="campo">Nombre completo
+                    <input type="text" id="nombre" required>
+                </label>
+                <label class="campo">Usuario
+                    <input type="text" id="usuario" required>
+                </label>
+                <label class="campo">Contraseña
+                    <input type="password" required>
+                </label>
+                <label class="campo">Rol
+                    <select id="rol">
+                        <option>Administrador</option>
+                        <option>Técnico</option>
+                        <option>Caja</option>
+                    </select>
+                </label>
+                <label class="campo">Estado
+                    <select id="estado">
+                        <option>Activo</option>
+                        <option>Inactivo</option>
+                    </select>
+                </label>
+
+                <button class="btn">Guardar usuario</button>
+                <a class="btn btn-sec" href="#">Cancelar</a>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
