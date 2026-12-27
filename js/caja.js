@@ -145,3 +145,24 @@ if ($("#historial")) {
     $("#fecha").oninput = $("#fpago").onchange = pintar;
     pintar();
 }
+
+// Consumo de API pública (JSONPlaceholder)
+if ($("#cargar")) {
+    $("#cargar").onclick = async () => {
+        $("#cargar").disabled = true;
+        $("#estado").textContent = "Cargando...";
+        try {
+            const respuesta = await fetch("https://jsonplaceholder.typicode.com/users");
+            if (!respuesta.ok) throw new Error(respuesta.status);
+            const usuarios = await respuesta.json();
+            $("#tarjetas").innerHTML = usuarios.map((u) =>
+                `<article class="tarjeta"><h3>${esc(u.name)}</h3><p>${esc(u.email)}</p><p>${esc(u.phone)}</p></article>`
+            ).join("");
+            $("#estado").textContent = `Se cargaron ${usuarios.length} clientes de ejemplo.`;
+        } catch {
+            $("#estado").textContent = "No se pudieron cargar los datos. Revise su conexión e intente de nuevo.";
+        } finally {
+            $("#cargar").disabled = false;
+        }
+    };
+}
