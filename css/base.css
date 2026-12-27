@@ -1,0 +1,125 @@
+/* Colores del sistema */
+:root {
+    --azul-oscuro: #0b2a4a;
+    --azul: #14529e;
+    --celeste: #e3eefb;
+    --borde: #c5d6ea;
+    --blanco: #fff;
+    --fondo: #f4f8fd;
+    --texto: #16263a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    line-height: 1.5;
+    color: var(--texto);
+    background: var(--fondo);
+}
+
+a { color: var(--azul); }
+h1, h2, h3 { color: var(--azul-oscuro); line-height: 1.2; }
+h1 { margin-bottom: 1rem; }
+
+/* Botones */
+.btn {
+    display: inline-block;
+    padding: .6rem 1.1rem;
+    border: 2px solid var(--azul);
+    border-radius: 6px;
+    background: var(--azul);
+    color: var(--blanco);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn:hover {
+    background: var(--azul-oscuro);
+    border-color: var(--azul-oscuro);
+}
+.btn-sec {
+    background: var(--blanco);
+    color: var(--azul);
+}
+.btn-sec:hover {
+    background: var(--celeste);
+    color: var(--azul-oscuro);
+}
+
+/* Tarjetas y formularios */
+.tarjeta {
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-top: 4px solid var(--azul);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+.campo {
+    display: grid;
+    gap: .3rem;
+    margin-bottom: 1rem;
+}
+input, textarea, select {
+    font: inherit;
+    padding: .55rem;
+    border: 1px solid #6b819b;
+    border-radius: 6px;
+}
+
+/* Inicio de sesión */
+.acceso {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    background: var(--azul-oscuro);
+}
+.acceso .tarjeta {
+    width: 100%;
+    max-width: 380px;
+    padding: 2rem;
+    text-align: center;
+}
+.acceso .campo {
+    text-align: left;
+    margin-top: 1rem;
+}
+.acceso .btn {
+    width: 100%;
+    margin-bottom: 1rem;
+}
+
+/* Pantallas internas: menú y contenido */
+.app {
+    display: grid;
+    grid-template-columns: 230px 1fr;
+    min-height: 100vh;
+}
+.menu {
+    background: var(--azul-oscuro);
+    padding: 1.25rem;
+}
+.menu strong,
+.menu a {
+    display: block;
+    color: var(--blanco);
+    padding: .6rem;
+    border-radius: 6px;
+    text-decoration: none;
+}
+.menu a:hover { background: var(--azul); }
+.contenido { padding: 1.75rem; }
+
+/* Celular */
+@media (max-width: 700px) {
+    .app { display: block; }
+    .menu strong { display: block; }
+    .menu a { display: inline-block; }
+    .contenido { padding: 1rem; }
+}
