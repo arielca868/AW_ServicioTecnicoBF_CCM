@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes registrados | Caja</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/caja.css">
+</head>
+<body>
+<div class="app">
+    <nav class="menu">
+        <strong>Servicio Técnico BF</strong>
+        <a href="ordenes.html">Órdenes por cobrar</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="historial.html">Historial y cierre</a>
+        <a href="../landing/login.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+        <h1>Clientes registrados</h1>
+<label class="campo">Buscar por nombre o cédula <input type="search" id="filtro"></label>
+<div class="tabla"><table>
+    <thead><tr><th>Nombre</th><th>Cédula o RUC</th><th>Teléfono</th><th>Correo</th><th>Acción</th></tr></thead>
+    <tbody id="clientes"></tbody>
+</table></div>
+<form id="editar" class="tarjeta" hidden></form>
+    </main>
+</div>
+<script src="../js/caja.js"></script>
+</body>
+</html>

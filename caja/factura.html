@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Factura | Caja</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/caja.css">
+</head>
+<body>
+<div class="app">
+    <nav class="menu">
+        <strong>Servicio Técnico BF</strong>
+        <a href="ordenes.html">Órdenes por cobrar</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="historial.html">Historial y cierre</a>
+        <a href="../landing/login.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+        <h1>Factura</h1>
+<p id="mensaje" class="ok" role="status"></p>
+<article class="tarjeta" id="factura"></article>
+<p class="acciones">
+    <button type="button" class="btn" id="imprimir">Imprimir factura</button>
+    <button type="button" class="btn btn-sec" id="enviar">Enviar por correo</button>
+</p>
+    </main>
+</div>
+<script src="../js/caja.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial y cierre del día | Caja</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/caja.css">
+</head>
+<body>
+<div class="app">
+    <nav class="menu">
+        <strong>Servicio Técnico BF</strong>
+        <a href="ordenes.html">Órdenes por cobrar</a>
+        <a href="clientes.html">Clientes</a>
+        <a href="historial.html">Historial y cierre</a>
+        <a href="../landing/login.html">Cerrar sesión</a>
+    </nav>
+    <main class="contenido">
+        <h1>Historial y cierre del día</h1>
+<section><h2>Resumen de hoy</h2><div id="cierre" class="cierre"></div></section>
+<section><h2>Historial de cobros</h2>
+<div class="filtros">
+    <label class="campo">Fecha <input type="date" id="fecha"></label>
+    <label class="campo">Forma de pago <select id="fpago"><option value="">Todas</option><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option></select></label>
+</div>
+<div class="tabla"><table>
+    <thead><tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th>Forma de pago</th><th>Total</th><th>Acción</th></tr></thead>
+    <tbody id="historial"></tbody>
+</table></div></section>
+    </main>
+</div>
+<script src="../js/caja.js"></script>
+</body>
+</html>
