@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo</title>
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/admin.css">
+    <script src="../js/catalogo.js" defer></script> 
+</head>
+
+<body>
+    <div class="app">
+        <nav class="menu">
+            <strong>Servicio Técnico BF</strong>
+            <a href="panel.html">Panel</a>
+            <a href="usuarios.html">Usuarios</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="../landing/login.html">Cerrar sesión</a>
+        </nav>
+
+        <main class="contenido">
+            <h1>Catálogo de servicios y repuestos</h1>
+            <a class="btn" href="#formulario">Nuevo ítem</a>
+
+            <h2>Servicios</h2>
+            <table>
+                <tr>
+                    <th>Servicio</th>
+                    <th>Precio</th>
+                    <th>Acción</th>
+                </tr>
+                <tr>
+                    <td>Mantenimiento</td>
+                    <td>$15.00</td>
+                    <td><a href="#formulario">Editar</a></td>
+                </tr>
+                <tr>
+                    <td>Reparación</td>
+                    <td>$25.00</td>
+                    <td><a href="#formulario">Editar</a></td>
+                </tr>
+            </table>
+
+            <h2>Repuestos</h2>
+            <table>
+                <tr>
+                    <th>Repuesto</th>
+                    <th>Stock</th>
+                    <th>Precio</th>
+                    <th>Acción</th>
+                </tr>
+                <tr>
+                    <td>Fuente de poder</td>
+                    <td>4</td>
+                    <td>$30.00</td>
+                    <td><a href="#formulario">Editar</a></td>
+                </tr>
+                <tr>
+                    <td>Disco SSD</td>
+                    <td>6</td>
+                    <td>$42.00</td>
+                    <td><a href="#formulario">Editar</a></td>
+                </tr>
+            </table>
+
+            <form class="tarjeta formulario" id="formulario">
+                <h2>Datos del ítem</h2>
+                <label class="campo">Tipo
+                    <select>
+                        <option>Servicio</option>
+                        <option>Repuesto</option>
+                    </select>
+                </label>
+                <label class="campo">Nombre
+                    <input type="text" required>
+                </label>
+                <label class="campo">Precio
+                    <input type="number" min="0" step="0.01" required>
+                </label>
+                <label class="campo">Stock (solo repuestos)
+                    <input type="number" min="0">
+                </label>
+                <button class="btn">Guardar ítem</button>
+                <a class="btn btn-sec" href="#">Cancelar</a>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
