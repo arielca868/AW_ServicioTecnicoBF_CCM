@@ -1,0 +1,70 @@
+html { scroll-behavior: smooth; }
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;                   /* baja el menú en el celular */
+    gap: 1rem;
+    padding: 1rem 6vw;
+    background: var(--blanco);
+    border-bottom: 1px solid var(--borde);
+}
+.cabecera strong {
+    font-size: 1.3rem;
+    color: var(--azul-oscuro);
+}
+.cabecera nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+}
+.cabecera nav a:not(.btn) { text-decoration: none; }
+.cabecera nav a:not(.btn):hover { text-decoration: underline; }
+
+/* Portada */
+.portada {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 5rem 6vw;
+}
+.portada h1 {
+    color: var(--blanco);
+    font-size: 2.5rem;
+}
+.portada p {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;             /* centra el párrafo */
+    font-size: 1.15rem;
+}
+
+/* Secciones */
+.seccion {
+    padding: 3rem 6vw;
+    text-align: center;
+}
+.seccion h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+.fila {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+.fila .tarjeta {
+    flex: 1 1 220px;
+    max-width: 340px;
+}
+.fila h3 { margin-bottom: .5rem; }
+.blanca { background: var(--blanco); }
+
+footer {
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    text-align: center;
+    padding: 1.5rem;
+}
