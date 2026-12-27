@@ -1,0 +1,55 @@
+.cifras {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+.cifras b {
+    display: block;               /* el número queda arriba */
+    font-size: 2rem;
+    color: var(--azul);
+}
+
+.contenido h2 { margin-top: 1.5rem; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;    /* une los bordes */
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    margin-top: .8rem;
+}
+th, td {
+    padding: .7rem;
+    text-align: left;
+    border-bottom: 1px solid var(--borde);
+}
+th {
+    background: var(--azul);
+    color: var(--blanco);
+}
+tr:hover td { background: var(--celeste); }
+
+.formulario {
+    display: none;
+    position: fixed;                   /* flota sobre la página */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);  /* la deja al centro */
+    width: min(420px, 90%);
+    max-height: 90vh;
+    overflow-y: auto;                  /* scroll si no cabe */
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .5);  /* fondo oscuro */
+}
+.formulario:target { display: block; }
+.formulario h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+    table {
+        display: block;
+        overflow-x: auto;              /* la tabla se desliza de lado */
+    }
+}
